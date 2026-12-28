@@ -9,7 +9,7 @@
 // @supportURL   https://github.com/Autolenuants/BrowserUserJS/issues
 // @downloadURL https://raw.githubusercontent.com/Autolenuants/BrowserUserJS/main/scripts/ai-mascot-pet-quota-monitor.user.js
 // @updateURL   https://raw.githubusercontent.com/Autolenuants/BrowserUserJS/main/scripts/ai-mascot-pet-quota-monitor.user.js
-// @version      1.1.0
+// @version      1.1.1
 // @description  Desktop mascot & quota monitor for ChatGPT, Gemini, and Claude with edge progress bar and quick account switcher.
 // @description:en Desktop mascot & quota monitor for ChatGPT, Gemini, and Claude with edge progress bar and quick account switcher.
 // @description:zh-CN 适配 ChatGPT / Gemini / Claude，分别显示 GPT 龙娘、Gemini 猫娘与 Claude 大小姐动态桌宠，支持多平台额度监控、边缘进度条、半隐藏气泡快捷切号
@@ -2184,9 +2184,19 @@
 }
 .edge-bar[hidden] { display: none !important; }
 .edge-bar > i {
-  display: block; height: 100%; width: 0%;
-  border-radius: 0 2px 2px 0;
-  transition: width 0.5s ease, background 0.5s ease;
+  position: relative; display: block; height: 100%; width: 0%;
+  border-radius: 0 2px 2px 0; overflow: hidden;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease;
+}
+.edge-bar > i::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: edgeBarSheen 3.2s ease-in-out infinite;
+}
+@keyframes edgeBarSheen {
+  0% { transform: translateX(-100%); }
+  45%, 100% { transform: translateX(100%); }
 }
 .edge-bubble {
   position: fixed; width: ${BUBBLE_SIZE}px; height: ${BUBBLE_SIZE}px;
@@ -2411,6 +2421,7 @@
       // 边缘进度条
       this.edgeBar = el("div", "edge-bar");
       this.edgeBarFill = el("i");
+      this.edgeBarAnimated = false;
       this.edgeBar.append(this.edgeBarFill);
 
       // 桌宠隐藏时的半隐藏贴边气泡
@@ -2670,7 +2681,18 @@
         return;
       }
       const pct = clamp(rem, 0, 100);
-      this.edgeBarFill.style.width = `${pct.toFixed(2)}%`;
+      const targetWidth = `${pct.toFixed(2)}%`;
+      if (!this.edgeBarAnimated) {
+        this.edgeBarAnimated = true;
+        this.edgeBarFill.style.width = "0%";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            this.edgeBarFill.style.width = targetWidth;
+          });
+        });
+      } else {
+        this.edgeBarFill.style.width = targetWidth;
+      }
       if (pct > 50) {
         this.edgeBarFill.style.background =
           "linear-gradient(90deg, #10b981 0%, #3b82f6 55%, #8b5cf6 100%)";
