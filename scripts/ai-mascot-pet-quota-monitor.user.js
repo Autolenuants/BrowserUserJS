@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         AI Mascot Pet & Quota Monitor
+// @name         AI 看板娘与额度监控 / AI Mascot Pet & Quota Monitor
 // @name:en      AI Mascot Pet & Quota Monitor
 // @name:zh-CN   AI 看板娘与额度监控
 // @name:zh-TW   AI 看板娘與額度監控
