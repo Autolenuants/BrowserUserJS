@@ -20,7 +20,7 @@ A collection of browser userscripts. Browse the scripts below, read what they do
 
 | 脚本 | 功能简介 | 适用网站 | 版本 | 安装 |
 | --- | --- | --- | --- | --- |
-| **AI 看板娘与额度监控** | ChatGPT、Gemini、Claude 动态桌宠；额度剩余比例与重置倒计时；边缘进度条、贴边气泡、快捷切号和主题设置。 | ChatGPT、Gemini、Claude | 1.1.0 | **[一键安装](https://raw.githubusercontent.com/Autolenuants/BrowserUserJS/main/scripts/ai-mascot-pet-quota-monitor.user.js)** |
+| **AI 看板娘与额度监控** | ChatGPT、Gemini、Claude 动态桌宠；额度剩余比例与重置倒计时；边缘进度条、贴边气泡、快捷切号和主题设置。 | ChatGPT、Gemini、Claude | 1.1.1 | **[一键安装](https://raw.githubusercontent.com/Autolenuants/BrowserUserJS/main/scripts/ai-mascot-pet-quota-monitor.user.js)** |
 | **AI 额度看板** | 轻量额度面板与贴边悬浮气泡；5 小时/每周剩余额度、重置时间、顶部/底部进度条、多账号切换和主题设置。 | ChatGPT、Gemini、Claude | 1.0.1 | **[一键安装](https://raw.githubusercontent.com/Autolenuants/BrowserUserJS/main/scripts/ai-quota-dashboard.user.js)** |
 
 ### AI 看板娘与额度监控
@@ -65,7 +65,7 @@ Updates are checked by your userscript manager using the update metadata include
 
 | Script | Description | Websites | Version | Install |
 | --- | --- | --- | --- | --- |
-| **AI Mascot Pet & Quota Monitor** | Animated mascots for ChatGPT, Gemini, and Claude; quota percentages and reset countdowns; edge progress bar, floating bubble, quick account switching, and themes. | ChatGPT, Gemini, Claude | 1.1.0 | **[Install](https://raw.githubusercontent.com/Autolenuants/BrowserUserJS/main/scripts/ai-mascot-pet-quota-monitor.user.js)** |
+| **AI Mascot Pet & Quota Monitor** | Animated mascots for ChatGPT, Gemini, and Claude; quota percentages and reset countdowns; edge progress bar, floating bubble, quick account switching, and themes. | ChatGPT, Gemini, Claude | 1.1.1 | **[Install](https://raw.githubusercontent.com/Autolenuants/BrowserUserJS/main/scripts/ai-mascot-pet-quota-monitor.user.js)** |
 | **AI Quota Dashboard** | A compact quota panel with an edge-floating bubble, 5-hour/weekly remaining quotas, reset times, top/bottom progress bar, account switching, and themes. | ChatGPT, Gemini, Claude | 1.0.1 | **[Install](https://raw.githubusercontent.com/Autolenuants/BrowserUserJS/main/scripts/ai-quota-dashboard.user.js)** |
 
 ### AI Mascot Pet & Quota Monitor
